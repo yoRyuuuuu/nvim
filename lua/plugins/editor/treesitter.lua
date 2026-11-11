@@ -26,6 +26,7 @@ return {
         "luadoc",
         "markdown",
         "markdown_inline",
+        "proto",
         "python",
         "regex",
         "rust",

@@ -44,6 +44,7 @@ return {
     },
     formatters_by_ft = {
       lua = { "stylua" },
+      proto = { "buf" },
       rust = { "rustfmt" },
       elixir = { "mix" },
       eelixir = { "mix" },

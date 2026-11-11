@@ -26,7 +26,9 @@ return {
         golangci_lint_ls = { "go.work", "go.mod" },
         terraformls = { ".terraform", ".git" },
         tsp_server = { "tspconfig.yaml", ".git" },
+        buf_ls = { "buf.yaml", ".git" },
         jsonls = { ".git" },
+        yamlls = { "taskfile.yaml", "Taskfile.yml", ".git" },
         lua_ls = { ".luarc.json", ".luarc.jsonc", "stylua.toml", ".git" },
       }
 
@@ -214,6 +216,8 @@ return {
         "tsc",
         "vscode-eslint-language-server",
         "vscode-json-language-server",
+        "yaml-language-server",
+        "buf",
         "tailwindcss-language-server",
         "lua-language-server",
         "stylua",
@@ -237,6 +241,17 @@ return {
           })
         end)
       end
+
+      -- Let buf_ls handle Buf config files; keep YAML highlighting for them.
+      vim.filetype.add({
+        filename = {
+          ["buf.yaml"] = "buf-config",
+          ["buf.gen.yaml"] = "buf-config",
+          ["buf.policy.yaml"] = "buf-config",
+          ["buf.lock"] = "buf-config",
+        },
+      })
+      vim.treesitter.language.register("yaml", "buf-config")
 
       local capabilities = vim.lsp.protocol.make_client_capabilities()
       local ok, blink = pcall(require, "blink.cmp")
@@ -299,6 +314,19 @@ return {
               validate = { enable = true },
             },
           },
+        },
+        yamlls = {
+          root_dir = build_root_dir(server_root_markers.yamlls),
+          settings = {
+            yaml = {
+              schemaStore = { enable = false, url = "" },
+              schemas = require("schemastore").yaml.schemas(),
+              validate = true,
+            },
+          },
+        },
+        buf_ls = {
+          root_dir = build_root_dir(server_root_markers.buf_ls),
         },
         tailwindcss = {
           root_dir = with_lsp_target(vim.lsp.config.tailwindcss.root_dir),
