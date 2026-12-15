@@ -146,6 +146,11 @@ return {
         end,
       })
     end,
+    config = function(_, opts)
+      require("snacks").setup(opts)
+      -- 起動時から dim を有効にする。<leader>uD で切り替える。
+      Snacks.dim()
+    end,
     ---@type snacks.Config
     opts = {
       dashboard = {
@@ -230,6 +235,32 @@ return {
       terminal = { enabled = true },
       rename = { enabled = true },
       zen = { enabled = true },
+      dim = {
+        scope = {
+          -- 既定の 20 だと、外側の関数やクラスも 20 行以下ならそこまで広がる。
+          -- 1 にして、カーソルを囲む関数で止める。
+          max_size = 1,
+          -- edge が有効だと、変数に代入した関数（const f = () => {}）で
+          -- 境界行を探して外側の関数まで広がる。
+          edge = false,
+          -- 有効だと、カーソルが行の左端にあるだけで外側の関数に切り替わる。
+          cursor = false,
+          treesitter = {
+            blocks = {
+              enabled = true,
+              "function_declaration", -- Lua, Go, TS/JS
+              "function_definition", -- Lua, Python, Bash
+              "method_declaration", -- Go
+              "func_literal", -- Go
+              "method_definition", -- TS/JS
+              "arrow_function", -- TS/JS
+              "function_expression", -- TS/JS
+              "function_item", -- Rust
+              "closure_expression", -- Rust
+            },
+          },
+        },
+      },
     },
     -- stylua: ignore start
     keys = {
@@ -280,7 +311,8 @@ return {
       { "<leader>lG", function() Snacks.picker.lsp_workspace_symbols() end, desc = "LSP Workspace Symbols", },
       -- General/UI mappings (AstroNvim-style)
       { "<leader>R", function() Snacks.rename.rename_file() end, desc = "Rename Current File", },
-      { "<leader>uD", function() Snacks.notifier.hide() end, desc = "Dismiss Notifications", },
+      { "<leader>un", function() Snacks.notifier.hide() end, desc = "Dismiss Notifications", },
+      { "<leader>uD", function() Snacks.toggle.dim():toggle() end, desc = "Toggle Dim", },
       { "<leader>uZ", function() Snacks.zen() end, desc = "Toggle Zen Mode", },
       -- Extra useful pickers (kept Astro-style)
       { "<leader>lD", function() Snacks.picker.diagnostics() end, desc = "Diagnostics", },
