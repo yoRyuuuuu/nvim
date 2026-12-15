@@ -16,6 +16,8 @@ return {
       -- macros read like any other macro instead.
       local function tweak()
         vim.api.nvim_set_hl(0, "@keyword.exception.rust", { link = "@function.macro" })
+        -- snacks の dim で薄くする部分の色（bg3）。既定の grey1 より三段暗くする。
+        vim.api.nvim_set_hl(0, "SnacksDim", { fg = "#45403d" })
       end
       vim.api.nvim_create_autocmd("ColorScheme", {
         pattern = "gruvbox-material",
