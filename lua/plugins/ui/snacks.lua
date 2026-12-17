@@ -146,11 +146,6 @@ return {
         end,
       })
     end,
-    config = function(_, opts)
-      require("snacks").setup(opts)
-      -- 起動時から dim を有効にする。<leader>uD で切り替える。
-      Snacks.dim()
-    end,
     ---@type snacks.Config
     opts = {
       dashboard = {
